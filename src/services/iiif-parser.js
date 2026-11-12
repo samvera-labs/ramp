@@ -804,11 +804,10 @@ export function getStructureRanges(manifest, canvasesInfo, isPlaylist = false, a
             .forEach((s, index) => { s.itemIndexLabel = `${index + 1}`; });
         }
       }
+      // Mark root Range for a single-canvased Manifest
+      const markRoot = hasRoot && canvasesInfo?.length > 1;
+      return { structures, timespans, markRoot, hasCollapsibleStructure };
     }
-
-    // Mark root Range for a single-canvased Manifest
-    const markRoot = hasRoot && canvasesInfo?.length > 1;
-    return { structures, timespans, markRoot, hasCollapsibleStructure };
   } catch (e) {
     console.error('iiif-parser -> getStructureRanges() -> error parsing structures', e);
     throw new Error(GENERIC_ERROR_MESSAGE);
@@ -1074,12 +1073,7 @@ export function getSequences(manifest, canvasesInfo) {
     const topRanges = parseManifest(manifest).getTopRanges();
     let sequenceRanges = [];
     if (topRanges?.length > 0) {
-      sequenceRanges = topRanges[0].items.filter(r => {
-        const behavior = r.getBehavior();
-        if (isSequenceRange(r)) {
-          return r;
-        }
-      }).filter(id => id != undefined);
+      sequenceRanges = topRanges[0].items.filter(r => isSequenceRange(r)).filter(id => id != undefined);
     }
     if (sequenceRanges?.length === 0 || canvasesInfo?.length === 0) {
       return [];
@@ -1111,7 +1105,7 @@ export function getSequences(manifest, canvasesInfo) {
     return [
       ...sequences,
       {
-        id: 'manifest-order', label: 'Manifest Order',
+        id: 'manifest-order', label: 'Manifest order',
         canvasOrder: canvasesInfo.map((_, index) => index),
         isManifestOrder: true,
       }
