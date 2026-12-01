@@ -15,6 +15,7 @@ import authManifest from '@TestData/auth-manifest';
 import outOfRangeManifest from '@TestData/out-of-range-structure';
 import rangeMetadataManifest from '@TestData/range-metadata';
 import waveformManifestRaw from '@TestData/waveform-example';
+import sequenceManifest, { invalidSequenceRanges, nestedSequenceRange } from '@TestData/sequence-range';
 import * as iiifParser from './iiif-parser';
 import * as util from './utility-helpers';
 import cloneDeep from 'lodash/cloneDeep';
@@ -677,13 +678,11 @@ tempor incididunt ut labore et dolore magna aliqua',
       console.warn = originalWarn;
     });
 
-    describe('when type="Canvas"', () => {
-      it('returns custom start canvas', () => {
-        const customStart = iiifParser.getCustomStart(manifest);
-        expect(customStart.type).toEqual('C');
-        expect(customStart.time).toEqual(0);
-        expect(customStart.canvas).toEqual(0);
-      });
+    it('when type="Canvas" returns custom start canvas', () => {
+      const customStart = iiifParser.getCustomStart(manifest);
+      expect(customStart.type).toEqual('C');
+      expect(customStart.time).toEqual(0);
+      expect(customStart.canvas).toEqual(0);
     });
 
     describe('when type="SpecificResource"', () => {
@@ -741,6 +740,7 @@ tempor incididunt ut labore et dolore magna aliqua',
       expect(customStart.type).toEqual('C');
       expect(customStart.time).toEqual(0);
       expect(customStart.canvas).toEqual(0);
+      expect(customStart.isDefault).toBeTruthy();
     });
 
     it('returns values related to given start canvas ID', () => {
@@ -1893,6 +1893,50 @@ tempor incididunt ut labore et dolore magna aliqua',
         );
         expect(waveform).toHaveLength(2);
       });
+    });
+  });
+
+  describe('getSequences()', () => {
+    let originalWarn;
+    beforeEach(() => {
+      originalWarn = console.warn;
+      console.warn = jest.fn();
+    });
+    afterEach(() => {
+      console.warn = originalWarn;
+    });
+
+    test('returns sequences in the given order followed by Manifest order', () => {
+      const sequences = iiifParser.getSequences(sequenceManifest, iiifParser.canvasesInManifest(sequenceManifest));
+      expect(sequences).toEqual([
+        {
+          id: 'https://example.com/alternate-sequence-video/range/s1',
+          label: 'Physical sequence', canvasOrder: [1, 0], isManifestOrder: false,
+        },
+        {
+          id: 'https://example.com/alternate-sequence-video/range/s2',
+          label: 'Author-intended sequence', canvasOrder: [0, 1], isManifestOrder: false,
+        },
+        { id: 'manifest-order', label: 'Manifest order', canvasOrder: [0, 1], isManifestOrder: true },
+      ]);
+    });
+
+    test('returns an empty array without sequence Ranges', () => {
+      const canvases = iiifParser.canvasesInManifest(lunchroomManifest);
+      expect(iiifParser.getSequences(lunchroomManifest, canvases))
+        .toEqual([]);
+    });
+
+    test('ignores sequence Ranges not at the root-level', () => {
+      const canvases = iiifParser.canvasesInManifest(nestedSequenceRange);
+      expect(iiifParser.getSequences(nestedSequenceRange, canvases)).toEqual([]);
+    });
+
+    test('skips unknown Canvases with a warning', () => {
+      const canvases = iiifParser.canvasesInManifest(invalidSequenceRanges);
+      const sequences = iiifParser.getSequences(invalidSequenceRanges, canvases);
+      expect(sequences[1].canvasOrder).toEqual([0, 1]);
+      expect(console.warn).toHaveBeenCalledTimes(1);
     });
   });
 });
