@@ -85,9 +85,7 @@ const StructuredNavigation = ({
     if (manifest && parsedStructuresRef.current.manifest != manifest) {
       parsedStructuresRef.current = { manifest, sequences: new Map() };
     }
-  }, [manifest]);
 
-  useEffect(() => {
     if (manifest) {
       try {
         const { sequences } = parsedStructuresRef.current;
@@ -114,7 +112,7 @@ const StructuredNavigation = ({
         showBoundary(error);
       }
     }
-  }, [activeSequenceId, playlist.isPlaylist]);
+  }, [activeSequenceId, playlist.isPlaylist, manifest]);
 
   // Set currentNavItem when current Canvas is an inaccessible/empty item
   useEffect(() => {

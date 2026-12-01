@@ -12,6 +12,10 @@
     border-radius: 0.25em 0.25em 0 0;
     border-bottom: none;
 
+    &.hidden {
+      display: none;
+    }
+
     .ramp--structured-nav__sections-text {
       font-weight: bold;
       font-size: vars.$fontSizeLarge;
