@@ -214,6 +214,68 @@
           ]
         }
       ]
+    },
+    {
+      "id": "http://localhost:6060/storybook-manifests/dev/multi-canvas-manifest/canvas/3",
+      "type": "Canvas",
+      "height": 360,
+      "width": 480,
+      "duration": 572.034,
+      "label": {
+        "en": [
+          "Lunchroom Manners II"
+        ]
+      },
+      "items": [
+        {
+          "id": "http://localhost:6060/storybook-manifests/dev/multi-canvas-manifest/canvas/3/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://localhost:6060/storybook-manifests/dev/multi-canvas-manifest/canvas/3/page/annotation",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "type": "Choice",
+                "choiceHint": "user",
+                "items": [
+                  {
+                    "id": "http://localhost:6060/lunchroom_manners/high/lunchroom_manners_1024kb.mp4",
+                    "type": "Video",
+                    "format": "video/mp4",
+                    "label": {
+                      "en": [
+                        "High"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "http://localhost:6060/lunchroom_manners/medium/lunchroom_manners_512kb.mp4",
+                    "type": "Video",
+                    "format": "video/mp4",
+                    "label": {
+                      "en": [
+                        "Medium"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "http://localhost:6060/lunchroom_manners/low/lunchroom_manners_256kb.mp4",
+                    "type": "Video",
+                    "format": "video/mp4",
+                    "label": {
+                      "en": [
+                        "Low"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "target": "http://localhost:6060/storybook-manifests/dev/multi-canvas-manifest/canvas/3"
+            }
+          ]
+        }
+      ]
     }
   ],
   "structures": [
@@ -385,7 +447,7 @@
                           },
                           "items": [
                             {
-                              "id": "http://localhost:6060/storybook-manifests/dev/multi-canvas-manifest/canvas/2#t=301,308",
+                              "id": "http://localhost:6060/storybook-manifests/dev/multi-canvas-manifest/canvas/3#t=301,308",
                               "type": "Canvas"
                             }
                           ]
@@ -438,7 +500,7 @@
                       "type": "Range",
                       "label": {
                         "en": [
-                          "Leavning the Lunchroom"
+                          "Leaving the Lunchroom"
                         ]
                       },
                       "items": [
