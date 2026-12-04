@@ -1,0 +1,84 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as UseCanvasIndexStories from './UseCanvasIndex.stories';
+
+<Meta of={UseCanvasIndexStories} />
+
+# useCanvasIndex
+
+`useCanvasIndex` is a **read-only** custom React hook that returns the **zero-based index** of the Canvas currently loaded in Ramp.
+It allows a host application to react to Canvas changes and its own Canvas change dependant UI/code in sync with Ramp, such as a
+"now playing" label, or a URL with Canvas information without depending on Ramp's internal player state via `data-*` attributes on
+the DOM element. This is planned to be included in the **next `@samvera/ramp` release**.
+
+**Important**: The hook must be called from a component rendered inside `IIIFPlayer`, because it relies on the state providers
+in Ramp that are exposed via `IIIFPlayer` component.
+
+This hook returns an updated value whenever,
+- a user selects an item or section from another Canvas in `StructuredNavigation` component
+- a user clicks on the previous/next buttons in the `MediaPlayer` component
+- the player auto-advances to the next Canvas at the end of the current Canvas
+- a Manifest loads with a starting Canvas, set by either a `start` property in Manifest or `startCanvasId` prop in `IIIFPlayer`
+that points to a different Canvas
+- Ramp restores a saved playback poistion on a different Canvas on page load
+
+A component using this hook re-renders only when the active Canvas changes, not on other updates to Ramp's state.
+
+## Usage
+
+```js
+import { useCanvasIndex } from '@samvera/ramp';
+```
+
+```jsx
+import { IIIFPlayer, MediaPlayer, StructuredNavigation, useCanvasIndex } from '@samvera/ramp';
+
+// Sample external React component using the exported React hook
+const CurrentCanvas = () => {
+  const { canvasIndex } = useCanvasIndex();
+  return <p>Current Canvas index: {canvasIndex}</p>;
+};
+
+const App = () => (
+  <IIIFPlayer manifestUrl="https://some-manifest-url-here.json">
+    <MediaPlayer />
+    <CurrentCanvas />
+    <StructuredNavigation />
+  </IIIFPlayer>
+);
+```
+
+## Example
+
+The example below loads a Manifest with three Canvases: "Lunchroom Manners" (index `0`), "Volleyball for Boys" (index `1`),
+and "Lunchroom Manners II" (index `2`) with sections in the structure showing only the first two Canvases. Select a section
+in the structure, or use the previous/next buttons in the player switch the Canvas to see the index update in the text below
+the player.
+
+<Canvas of={UseCanvasIndexStories.Default} />
+
+## Reference
+
+### Arguments
+
+None.
+
+### Return value
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>canvasIndex</td>
+      <td>The zero-based index of the active Canvas in the Manifest's `items` array. Set to
+      `0` until the Manifest loads, and then changed with Canvas switches either via user interactions
+      or programmatically.</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
