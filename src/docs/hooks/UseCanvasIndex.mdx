@@ -6,9 +6,11 @@ import * as UseCanvasIndexStories from './UseCanvasIndex.stories';
 # useCanvasIndex
 
 `useCanvasIndex` is a **read-only** custom React hook that returns the **zero-based index** of the Canvas currently loaded in Ramp.
-It allows a host application to react to Canvas changes and its own Canvas change dependant UI/code in sync with Ramp, such as a
+It allows a host application to react to Canvas changes in Ramp and keep its own UI/code in sync with the current Canvas, such as a
 "now playing" label, or a URL with Canvas information without depending on Ramp's internal player state via `data-*` attributes on
-the DOM element. This is planned to be included in the **next `@samvera/ramp` release**.
+the DOM element.
+
+This is planned to be included in the **next `@samvera/ramp` release**.
 
 **Important**: The hook must be called from a component rendered inside `IIIFPlayer`, because it relies on the state providers
 in Ramp that are exposed via `IIIFPlayer` component.
