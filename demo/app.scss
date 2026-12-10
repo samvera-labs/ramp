@@ -104,6 +104,12 @@ html {
     background-color: #80a590;
   }
 
+  &__videojs-version {
+    border-radius: 0.5em;
+    display: flex;
+    gap: 2em;
+  }
+
   .ramp--form_container {
     background-color: #f2f2f2;
     padding: 15px;

@@ -2441,6 +2441,16 @@
     react-docgen "^8.0.2"
     react-docgen-typescript "^2.2.2"
 
+"@svta/cml-error-codes@^0.1.1":
+  version "0.1.2"
+  resolved "https://registry.yarnpkg.com/@svta/cml-error-codes/-/cml-error-codes-0.1.2.tgz#7856b52c680967208653abcd04c5c25472ed7966"
+  integrity sha512-q1xL8W9JR0Yj7h2kAyRWqb7iT7UlOb/rXMDSVpY5EcXUR5w0zHfl22YG4+dYVqtV9XpoIxhp+nXSqZkTo3TSTg==
+
+"@svta/cml-utils@^1.6.1":
+  version "1.8.0"
+  resolved "https://registry.yarnpkg.com/@svta/cml-utils/-/cml-utils-1.8.0.tgz#12ba79f0cb3186d339632e84dec3996d57bb2d05"
+  integrity sha512-BCY/hP8oGrMB5nCDVGA0Pzs5Dek2uwEdhW+9YW8F1YWvIEg1B8xstAMhd64R+BEW71yD81mImF5DA1NcleClJA==
+
 "@swc/helpers@^0.5.0":
   version "0.5.23"
   resolved "https://registry.yarnpkg.com/@swc/helpers/-/helpers-0.5.23.tgz#19287d0d86d962b111376039a50c792902c9a86a"
@@ -2725,6 +2735,27 @@
   dependencies:
     "@types/yargs-parser" "*"
 
+"@videojs/core@10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/core/-/core-10.8.0.tgz#ffa732ba26e135e5891e5c830959277bb28226d1"
+  integrity sha512-vDl4XjxAffyvWvHoQrENUGSgbEJXGArS5DovFjnoGnwORnXmQ6L4XURWbL6DeBJ/nqEnIbxdV+6Ehafx7IeekA==
+  dependencies:
+    "@videojs/media" "10.8.0"
+    "@videojs/store" "10.8.0"
+    "@videojs/utils" "10.8.0"
+    video.js "10.8.0"
+
+"@videojs/hlsjs-video@^10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/hlsjs-video/-/hlsjs-video-10.8.0.tgz#51c0ed8e8bcc15ee5d08224570f91b6e9aa064ae"
+  integrity sha512-xHjl5H2WFp9GB+acK6HiSpKxecByBKKQEp5HDgmn8lekjcsa/sjy813NcM9WOt+TUQ+wd/LT+6t1MY9cwkhMdw==
+  dependencies:
+    "@videojs/media" "10.8.0"
+    "@videojs/native-hls-video" "10.8.0"
+    "@videojs/spf" "10.8.0"
+    "@videojs/utils" "10.8.0"
+    hls.js "1.7.4"
+
 "@videojs/http-streaming@^3.17.5":
   version "3.17.6"
   resolved "https://registry.yarnpkg.com/@videojs/http-streaming/-/http-streaming-3.17.6.tgz#1ecf3e58b6f30c125f9fb2dc715fb95533ae77cc"
@@ -2738,6 +2769,58 @@
     mpd-parser "^1.4.1"
     mux.js "7.1.1"
     video.js "^7 || ^8"
+
+"@videojs/media@10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/media/-/media-10.8.0.tgz#aa4078b29b35ff55b7ec7804b0860802f286a156"
+  integrity sha512-wyqpHdvEO69A9itq4+sZKZmjvtw5fTTPIFu8cQAHoENF+Oan/QaquzKMw6ss20vO/v6J6zoIKpypvlPWDs0xRA==
+  dependencies:
+    "@videojs/utils" "10.8.0"
+
+"@videojs/native-hls-video@10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/native-hls-video/-/native-hls-video-10.8.0.tgz#978cabf819c20387cc5c8821e546142a940239f6"
+  integrity sha512-uuv23rEbP7ZJdNZqbp74XpLdWn51pK9U32epX1ZpJOaXPK2dksBAbivmFpPJy0GJJLXAYEd+8uSDx2NDVjVy9g==
+  dependencies:
+    "@videojs/media" "10.8.0"
+    "@videojs/spf" "10.8.0"
+    "@videojs/utils" "10.8.0"
+
+"@videojs/react@^10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/react/-/react-10.8.0.tgz#8bd9e85436b1a8bc3dd146ad65fb4daaf00d6e56"
+  integrity sha512-smkIRaRVWk8Ro2e4I+30aqBjlbpaE1g4YHEMDNML+eel9Nr5lkxkffbjvnyVg8uXWRPnU7niBsQBCe+Jyf86dw==
+  dependencies:
+    "@videojs/core" "10.8.0"
+    "@videojs/media" "10.8.0"
+    "@videojs/native-hls-video" "10.8.0"
+    "@videojs/spf" "10.8.0"
+    "@videojs/store" "10.8.0"
+    "@videojs/utils" "10.8.0"
+    react-compiler-runtime "^1.0.0"
+
+"@videojs/spf@10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/spf/-/spf-10.8.0.tgz#d43c854549c27ab8255d9c03b34be22af5738e76"
+  integrity sha512-p1ZD1a4bo+opxfogmRGzfATom0CnpY5kqQPCjT51z0OvIqW7zXzxagPmVOZwNLdqIDKYxJD/j0OIll4moe0Drg==
+  dependencies:
+    "@svta/cml-error-codes" "^0.1.1"
+    "@svta/cml-utils" "^1.6.1"
+    "@videojs/media" "10.8.0"
+    "@videojs/utils" "10.8.0"
+    signal-polyfill "^0.2.2"
+
+"@videojs/store@10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/store/-/store-10.8.0.tgz#a235efa8c7f9406dbb54b76b57e779e96e2da6a0"
+  integrity sha512-QNn3hfTDnLUt7Yz3BspVYAASas4+f5YR/yjwhbXre3535X6vrnAEd8lhmz5n64bMPGq2iHyjzOsm5rHzDJBEoA==
+  dependencies:
+    "@videojs/utils" "10.8.0"
+
+"@videojs/utils@10.8.0":
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/@videojs/utils/-/utils-10.8.0.tgz#ac6d36327d5fa4cf6c51d8851f116991d95a9b07"
+  integrity sha512-eacbF/cqgYYWSpXbn5oDcoDN5kkWPGpWQ1YjxSJzbPJlzI+OhiZX2rzeSE8Gm93LqEMqQfFah4Q8kqeMGRp9Pg==
 
 "@videojs/vhs-utils@^4.1.1", "@videojs/vhs-utils@^4.1.2", "@videojs/vhs-utils@^4.1.3":
   version "4.1.3"
@@ -3930,6 +4013,11 @@ hasown@^2.0.2:
   integrity sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==
   dependencies:
     function-bind "^1.1.2"
+
+hls.js@1.7.4:
+  version "1.7.4"
+  resolved "https://registry.yarnpkg.com/hls.js/-/hls.js-1.7.4.tgz#1857f0cf1b849da5d7ea86b42bce8a321bf912de"
+  integrity sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==
 
 html-encoding-sniffer@^4.0.0:
   version "4.0.0"
@@ -5586,6 +5674,11 @@ react-bootstrap@^2.10.10:
     uncontrollable "^7.2.1"
     warning "^4.0.3"
 
+react-compiler-runtime@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/react-compiler-runtime/-/react-compiler-runtime-1.0.0.tgz#ee565c2cd3437a41e7fc31d8ab6c662f6b568fc0"
+  integrity sha512-rRfjYv66HlG8896yPUDONgKzG5BxZD1nV9U6rkm+7VCuvQc903C4MjcoZR4zPw53IKSOX9wMQVpA1IAbRtzQ7w==
+
 react-docgen-typescript@^2.2.2:
   version "2.4.0"
   resolved "https://registry.yarnpkg.com/react-docgen-typescript/-/react-docgen-typescript-2.4.0.tgz#033428b4a6a639d050ac8baf2a5195c596521713"
@@ -5983,6 +6076,11 @@ signal-exit@^3.0.3, signal-exit@^3.0.7:
   version "3.0.7"
   resolved "https://registry.yarnpkg.com/signal-exit/-/signal-exit-3.0.7.tgz#a9a1767f8af84155114eaabd73f99273c8f59ad9"
   integrity sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==
+
+signal-polyfill@^0.2.2:
+  version "0.2.3"
+  resolved "https://registry.yarnpkg.com/signal-polyfill/-/signal-polyfill-0.2.3.tgz#0527f0c439501efd10332f2f67a40c0725c59723"
+  integrity sha512-9lnybFqkhtuH5xJ0IoRMs+k0HhiNEHAqcedRL2gKGI9bLyPWqlhrNSXTi8PRTwx5XiMktQh954gR5q3dBimwXA==
 
 sinon@^18.0.0:
   version "18.0.0"
@@ -6416,6 +6514,11 @@ v8-to-istanbul@^9.0.1:
     "@jridgewell/trace-mapping" "^0.3.12"
     "@types/istanbul-lib-coverage" "^2.0.1"
     convert-source-map "^2.0.0"
+
+video.js@10.8.0:
+  version "10.8.0"
+  resolved "https://registry.yarnpkg.com/video.js/-/video.js-10.8.0.tgz#c66332b313705bab5a5961df1f53b9dde9cdb588"
+  integrity sha512-5By/V+9yl3Km5YPLcb8qVZQWtEK77H7BfEYbc2D7y67mYB7EJ2bYhIiGyG/jiEXRviLVCOjzsH32T3uIkEJgeQ==
 
 "video.js@^7 || ^8", video.js@^8.23.7:
   version "8.24.2"

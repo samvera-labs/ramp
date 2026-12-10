@@ -48,6 +48,8 @@ export default defineConfig({
   // Environment variables
   define: {
     'process.env.NODE_ENV': JSON.stringify('production'),
+    // Omit VideoJS 10 code in the published builds
+    __RAMP_V10__: false,
   },
   // CSS handling using the modern Dart Sass compiler API
   css: {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import VideoJSPlayer from '@Components/MediaPlayer/VideoJS/VideoJSPlayer';
 import { playerHotKeys } from '@Services/utility-helpers';
@@ -9,8 +9,11 @@ import { IS_ANDROID, IS_IPAD, IS_IPHONE, IS_MOBILE, IS_SAFARI, IS_TOUCH_ONLY } f
 import { useMediaPlayer, useSetupPlayer } from '@Services/ramp-hooks';
 import { loadVideoJSLanguage } from '@Services/videojs-language-loader';
 import { requestLogout } from '@Services/auth-service';
+import { getVideoJSVersion } from '@Services/player/videojs-version';
 
 const PLAYER_ID = 'iiif-media-player';
+
+const RampV10Player = __RAMP_V10__ ? lazy(() => import('@Components/MediaPlayer/player/RampV10Player')) : null;
 
 /**
  * Parse resource related information form the current canvas in manifest,
@@ -233,6 +236,26 @@ const MediaPlayer = ({
   }, [isVideo, playerConfig, srcIndex, authService, auth]);
 
   if (((ready && videoJSOptions != undefined && languageLoaded) || canvasIsEmpty)) {
+    if (__RAMP_V10__ && getVideoJSVersion() === 'v10') {
+      return (
+        <div
+          data-testid='media-player'
+          className='ramp--media_player'
+          role='complementary'
+          aria-label='media player'>
+          <Suspense fallback={null}>
+            <RampV10Player
+              canvasIsEmpty={canvasIsEmpty}
+              isVideo={isVideo}
+              placeholderText={error}
+              poster={isVideo ? poster : undefined}
+              sources={videoJSOptions.sources}
+              withCredentials={withCredentials}
+            />
+          </Suspense>
+        </div>
+      );
+    }
     return (
       <div
         data-testid='media-player'

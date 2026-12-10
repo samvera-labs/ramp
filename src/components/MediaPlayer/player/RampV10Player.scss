@@ -1,0 +1,39 @@
+.ramp--videojs10-player {
+  width: 100%;
+
+  &__hls-audio {
+    height: 0px;
+  }
+
+  &__video .media-skin {
+    width: 100%;
+    height: auto;
+    background-color: #000;
+    --media-controls-before-start: visible;
+
+    video {
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  &__audio .media-skin {
+    .audio-controls {
+      background-color: rgba(0, 0, 0, 0.2) !important;
+    }
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+
+    p {
+      width: 50%;
+    }
+  }
+}
