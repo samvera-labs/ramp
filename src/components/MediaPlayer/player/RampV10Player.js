@@ -91,7 +91,7 @@ const RampV10Player = ({ sources = [], isVideo = true, poster, canvasIsEmpty = f
 
   if (canvasIsEmpty || !source?.src) {
     return (
-      <div className='ramp--videojs10-player__empty'>
+      <div className='ramp--videojs10-player__empty' data-testid='v10-player-placeholder'>
         <p>{placeholderText || 'VideoJS 10 player is not ready'}</p>
       </div>
     );
@@ -100,6 +100,7 @@ const RampV10Player = ({ sources = [], isVideo = true, poster, canvasIsEmpty = f
   const mediaProps = {
     src: source.src,
     crossOrigin: withCredentials ? 'use-credentials' : 'anonymous',
+    'data-testid': 'v10-media-element',
   };
 
   const stateBridge = <VideoJSStateBridge />;
@@ -108,7 +109,7 @@ const RampV10Player = ({ sources = [], isVideo = true, poster, canvasIsEmpty = f
     <div className={cx(
       'ramp--videojs10-player',
       isVideo ? 'ramp--videojs10-player__video' : 'ramp--videojs10-player__audio'
-    )}>
+    )} data-testid='v10-player' data-media={isVideo ? 'video' : 'audio'}>
       {isVideo ? (
         <VideoPlayer key={source.src}>
           <VideoSkin>
