@@ -17,7 +17,11 @@ export default {
   },
 };
 
-// Sample external React component using the exported React hook that 
+// Common Manifest and non-first Canvas URLs
+const MANIFEST_URL = `${config.url}/storybook-manifests/${config.env}/multi-canvas-manifest.json`;
+const CANVAS_2_URL = `${config.url}/storybook-manifests/${config.env}/multi-canvas-manifest/canvas/2`;
+
+// Sample external React component using the exported React hook
 const CanvasIndexChanges = () => {
   const { canvasIndex } = useCanvasIndex();
   const [memory, setMemory] = useState([]);
@@ -47,13 +51,9 @@ export const Default = {
     </div>
   ),
   args: {
-    manifestUrl: `${config.url}/storybook-manifests/${config.env}/multi-canvas-manifest.json`,
+    manifestUrl: MANIFEST_URL,
   },
 };
-
-// Common Manifest and non-first Canvas URLs
-const MANIFEST_URL = `${config.url}/storybook-manifests/${config.env}/multi-canvas-manifest.json`;
-const CANVAS_2_URL = `${config.url}/storybook-manifests/${config.env}/multi-canvas-manifest/canvas/2`;
 
 export const StructuredNavigationSelection = {
   name: 'Using structure navigation',
