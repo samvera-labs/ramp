@@ -1,8 +1,11 @@
 import '@testing-library/jest-dom';
 
+// Video.js 10 preview gate for test suite
+global.__RAMP_V10__ = true;
+
 // Mocking MutationObserver for Transcript component unit tests
 global.MutationObserver = class MutationObserver {
-  constructor() {}
+  constructor() { }
 
   disconnect() {
     return null;

@@ -238,7 +238,11 @@ const MediaPlayer = ({
   if (((ready && videoJSOptions != undefined && languageLoaded) || canvasIsEmpty)) {
     if (__RAMP_V10__ && getVideoJSVersion() === 'v10') {
       return (
-        <div className='ramp--media-player' role='complementary' aria-label='media-player'>
+        <div
+          data-testid='media-player'
+          className='ramp--media_player'
+          role='complementary'
+          aria-label='media player'>
           <Suspense fallback={null}>
             <RampV10Player
               canvasIsEmpty={canvasIsEmpty}
@@ -246,6 +250,7 @@ const MediaPlayer = ({
               placeholderText={error}
               poster={isVideo ? poster : undefined}
               sources={videoJSOptions.sources}
+              withCredentials={withCredentials}
             />
           </Suspense>
         </div>

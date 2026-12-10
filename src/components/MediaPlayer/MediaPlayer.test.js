@@ -18,6 +18,15 @@ jest.mock('@Services/videojs-language-loader', () => ({
   loadVideoJSLanguage: jest.fn(() => Promise.resolve({ 'Play': 'Play', 'Pause': 'Pause' }))
 }));
 
+jest.mock('@Components/MediaPlayer/player/RampV10Player', () => ({
+  __esModule: true,
+  default: ({ sources, isVideo, canvasIsEmpty }) => (
+    <div data-testid='v10-player-mock' data-is-video={String(isVideo)} data-empty={String(canvasIsEmpty)}>
+      {sources?.map((s) => s.src).join(',')}
+    </div>
+  ),
+}));
+
 describe('MediaPlayer component', () => {
   let originalError, originalLogger, originalWarn;
   beforeEach(() => {
@@ -88,6 +97,54 @@ describe('MediaPlayer component', () => {
       expect(
         screen.queryAllByTestId('videojs-video-element').length
       ).toBeGreaterThan(0);
+    });
+  });
+
+  describe('VideoJS version switch', () => {
+    const renderVideoManifest = async () => {
+      const PlayerWithManifest = withManifestAndPlayerProvider(MediaPlayer, {
+        initialManifestState: { ...manifestState(videoManifest) },
+        initialPlayerState: {},
+      });
+      await act(async () => render(
+        <ErrorBoundary>
+          <PlayerWithManifest />
+        </ErrorBoundary>
+      ));
+    };
+
+    test('renders the VideoJS 8 player by default', async () => {
+      await renderVideoManifest();
+
+      expect(screen.queryAllByTestId('videojs-video-element').length).toBeGreaterThan(0);
+      expect(screen.queryByTestId('v10-player-mock')).not.toBeInTheDocument();
+      // Has VideoJS 8 player
+      expect(screen.queryAllByTestId('videojs-video-element').length).toBeGreaterThan(0);
+    });
+
+    test('renders the VideoJS 10 player with "?player=v10"', async () => {
+      window.history.replaceState(null, '', '/?player=v10');
+      await renderVideoManifest();
+
+      expect(screen.queryByTestId('v10-player-mock')).toBeInTheDocument();
+
+      expect(screen.getByTestId('v10-player-mock')).toHaveAttribute('data-is-video', 'true');
+      expect(screen.getByTestId('v10-player-mock')).toHaveAttribute('data-empty', 'false');
+      expect(screen.getByTestId('v10-player-mock').textContent).toContain('lunchroom_manners');
+
+      expect(screen.getByTestId('media-player')).toBeInTheDocument();
+      // No VideoJS 8 player
+      expect(screen.queryAllByTestId('videojs-video-element')).toHaveLength(0);
+    });
+
+    test('ignores "?player=v10" when the build gate config is OFF', async () => {
+      global.__RAMP_V10__ = false;
+      window.history.replaceState(null, '', '/?player=v10');
+      await renderVideoManifest();
+
+      // Has VideoJS 8 player
+      expect(screen.queryAllByTestId('videojs-video-element').length).toBeGreaterThan(0);
+      expect(screen.queryByTestId('v10-player-mock')).not.toBeInTheDocument();
     });
   });
 
