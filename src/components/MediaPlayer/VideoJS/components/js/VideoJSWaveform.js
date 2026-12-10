@@ -246,11 +246,12 @@ class VideoJSWaveform extends Button {
       ? waveformData.resample({ width }).channel(0)
       : waveformData.channel(0);
 
-    const scaleY = (amplitude, height) => {
-      const range = 256;
-      const offset = 128;
-      return height - ((amplitude + offset) * height) / range;
-    };
+    const bits = waveformData.bits;
+    const range = 2 ** bits;
+    const offset = range / 2;
+
+    const scaleY = (amplitude, height) =>
+      height - ((amplitude + offset) * height) / range;
 
     // Draw the waveform on canvas 
     canvas.width = width;
