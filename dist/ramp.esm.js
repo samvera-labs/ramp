@@ -62968,19 +62968,19 @@ class _B extends xB {
     if (i === 0 || r === 0) return;
     const a = i < t.length ? t.resample({
       width: i
-    }).channel(0) : t.channel(0), s = (c, l) => l - (c + 128) * l / 256;
+    }).channel(0) : t.channel(0), o = 2 ** t.bits, c = o / 2, l = (d, f) => f - (d + c) * f / o;
     e.width = i, e.height = r;
-    const o = e.getContext("2d");
-    o.beginPath();
-    for (let c = 0; c < i; c++) {
-      const l = a.max_sample(c);
-      o.lineTo(c + 0.5, s(l, e.height) + 0.5);
+    const u = e.getContext("2d");
+    u.beginPath();
+    for (let d = 0; d < i; d++) {
+      const f = a.max_sample(d);
+      u.lineTo(d + 0.5, l(f, e.height) + 0.5);
     }
-    for (let c = i - 1; c >= 0; c--) {
-      const l = a.min_sample(c);
-      o.lineTo(c + 0.5, s(l, e.height) + 0.5);
+    for (let d = i - 1; d >= 0; d--) {
+      const f = a.min_sample(d);
+      u.lineTo(d + 0.5, l(f, e.height) + 0.5);
     }
-    o.strokeStyle = "#696667", o.fillStyle = "#696667", o.closePath(), o.stroke(), o.fill();
+    u.strokeStyle = "#696667", u.fillStyle = "#696667", u.closePath(), u.stroke(), u.fill();
   }
   /**
    * Get the Canvas-relative duration and altStart for the currently active
