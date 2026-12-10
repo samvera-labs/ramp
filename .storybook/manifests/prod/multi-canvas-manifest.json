@@ -204,6 +204,63 @@
           ]
         }
       ]
+    },
+    {
+      "id": "https://samvera-labs.github.io/ramp/prod/multi-canvas-manifest/canvas/3",
+      "type": "Canvas",
+      "height": 360,
+      "width": 480,
+      "duration": 572.034,
+      "items": [
+        {
+          "id": "https://samvera-labs.github.io/ramp/prod/multi-canvas-manifest/canvas/3/page",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "https://samvera-labs.github.io/ramp/prod/multi-canvas-manifest/canvas/3/page/annotation",
+              "type": "Annotation",
+              "motivation": "painting",
+              "body": {
+                "type": "Choice",
+                "choiceHint": "user",
+                "items": [
+                  {
+                    "id": "https://samvera-labs.github.io/ramp/lunchroom_manners/high/lunchroom_manners_1024kb.mp4",
+                    "type": "Video",
+                    "format": "video/mp4",
+                    "label": {
+                      "en": [
+                        "High"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "https://samvera-labs.github.io/ramp/lunchroom_manners/medium/lunchroom_manners_512kb.mp4",
+                    "type": "Video",
+                    "format": "video/mp4",
+                    "label": {
+                      "en": [
+                        "Medium"
+                      ]
+                    }
+                  },
+                  {
+                    "id": "https://samvera-labs.github.io/ramp/lunchroom_manners/low/lunchroom_manners_256kb.mp4",
+                    "type": "Video",
+                    "format": "video/mp4",
+                    "label": {
+                      "en": [
+                        "Low"
+                      ]
+                    }
+                  }
+                ]
+              },
+              "target": "https://samvera-labs.github.io/ramp/prod/multi-canvas-manifest/canvas/3"
+            }
+          ]
+        }
+      ]
     }
   ],
   "structures": [
@@ -384,7 +441,7 @@
                       },
                       "items": [
                         {
-                          "id": "https://samvera-labs.github.io/ramp/prod/multi-canvas-manifest/canvas/2#t=301,308",
+                          "id": "https://samvera-labs.github.io/ramp/prod/multi-canvas-manifest/canvas/3#t=301,308",
                           "type": "Canvas"
                         }
                       ]
@@ -437,7 +494,7 @@
                   "type": "Range",
                   "label": {
                     "en": [
-                      "Leavning the Lunchroom"
+                      "Leaving the Lunchroom"
                     ]
                   },
                   "items": [

@@ -12,6 +12,7 @@ const config = {
     '../src/docs/**/*.mdx',
     '../src/components/**/*.mdx',
     '../src/components/**/*.stories.jsx',
+    '../src/docs/**/*.stories.jsx'
   ],
   addons: [
     '@storybook/addon-docs',
