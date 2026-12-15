@@ -144,7 +144,7 @@ export const useStructurePlayback = ({ toggleState, hasUI = true }) => {
           // Reset the flag and dismiss the notice so that, next 'play' events don't trigger this again
           setPlaybackFromFirstRef(false);
           setShowNotice(false);
-          if (firstTimespanRef.current) {
+          if (firstTimespanRef.current && !(player.currentTime() > 0)) {
             const { start } = firstTimespanRef.current.times;
             player.currentTime(start);
             playerDispatch({ currentTime: start, type: 'setCurrentTime' });
@@ -155,9 +155,20 @@ export const useStructurePlayback = ({ toggleState, hasUI = true }) => {
       onInitialPlayRef.current = onInitialPlay;
       player.one('play', onInitialPlay);
 
+      /* A user seek before the initial 'play' cancles the jump to the first timespan and
+      dismisses the playback notice. This avoids VideoJS's initial seek to zero on load. */
+      const onSeeked = () => {
+        if (playbackFromFirstTimespanRef.current && player.currentTime() > 0) {
+          setPlaybackFromFirstRef(false);
+          setShowNotice(false);
+        }
+      };
+      player.on('seeked', onSeeked);
+
       // Cleanup on unmount
       return () => {
         player.off('play', onInitialPlay);
+        player.off('seeked', onSeeked);
         if (initializedPlayerRef.current === player) {
           initializedPlayerRef.current = null;
           onInitialPlayRef.current = null;

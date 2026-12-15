@@ -18,7 +18,7 @@ describe('StructureOnlyToggle', () => {
   // Mock the player functions
   let player;
   beforeEach(() => {
-    player = { one: jest.fn(), off: jest.fn(), play: jest.fn(), currentTime: jest.fn() };
+    player = { on: jest.fn(), one: jest.fn(), off: jest.fn(), play: jest.fn(), currentTime: jest.fn() };
   });
 
   afterEach(() => { jest.clearAllMocks(); });
