@@ -92,3 +92,24 @@ export const SingleCanvas = {
     enableFileDownload: false,
   },
 };
+
+export const Sequences = {
+  name: 'Playback order with "sequence" Ranges',
+  argTypes: { ...propControls },
+  render: ({ manifestUrl, ...args }) => (
+    <IIIFPlayer key={hashArgs({ manifestUrl, ...args })} manifestUrl={manifestUrl}>
+      <p style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>
+        Playback order of the Canvases in the player are re-arranged when a playback order is selected using the playback
+        order control in the player's control-bar. The playback orders are derived from the structure Ranges
+        with <code>behavior="sequence"</code> at the top-level in Manifest <code>structures</code>.
+        Default Manifest <code>items</code> order is displayed with the label <code>"Manifest order"</code> as the last item
+        in the menu.
+      </p>
+      <MediaPlayer />
+    </IIIFPlayer>
+  ),
+  args: {
+    ...defaultState,
+    manifestUrl: `${config.url}/storybook-manifests/${config.env}/sequence-manifest.json`,
+  }
+};
