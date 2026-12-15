@@ -1242,7 +1242,7 @@ export function getNextStructureTimespan(currentTimespan, canvasSegments) {
 }
 
 /**
- * Get he next/previous Canvas index in the selected sequence's Canvas order
+ * Get the next/previous Canvas index in the selected sequence's Canvas order
  * with respect to the current Canvas index.
  * @function Utils#getAdjacentCanvasIndex
  * @param {Array} canvasOrder Canvas indices order in the selected sequence
@@ -1252,10 +1252,10 @@ export function getNextStructureTimespan(currentTimespan, canvasSegments) {
  */
 export function getAdjacentCanvasIndex(canvasOrder, currentIndex, step) {
   const position = canvasOrder.indexOf(currentIndex);
-  // When the current Canvas is not in the order, next is defaulted to the first Canvas in the selected order
-  if (position < 0) {
-    return step > 0 ? canvasOrder[0] : undefined;
-  }
+  /* When the current Canvas is not in the order (e.g. custom start Canvas) the position
+  is set to -1. So the function returns,
+  - first Canvas (i.e. canvasOrder[0]) in the order -> for next (step = 1)
+  - undefined -> for previous (step = -1) */
   return canvasOrder[position + step];
 }
 

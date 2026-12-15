@@ -59,7 +59,7 @@ class VideoJSPreviousButton extends Button {
     if (canvasOrder) {
       return getAdjacentCanvasIndex(canvasOrder, this.cIndex, -1);
     } else if (this.cIndex > 0) {
-      return this.cIndex + 1;
+      return this.cIndex - 1;
     } else {
       // Return nothing when first Canvas is reached
       return;

@@ -598,10 +598,10 @@ export function getStructureRanges(manifest, canvasesInfo, isPlaylist = false, a
         if (canvasesInfo.length > 1 && rootNode == range.parentRange) {
           // Sections in a 'sequence' Range is in a different order than canvasesInfo
           const relatedCanvasId = isSequenceRange(rootNode) ? getRelatedCanvasId(range) : undefined;
-          const relatedCanvasIfo = relatedCanvasId
+          const relatedCanvasInfo = relatedCanvasId
             && canvasesInfo.find((c) => c.canvasId === getCanvasId(relatedCanvasId));
 
-          cIndex = relatedCanvasIfo ? relatedCanvasIfo.canvasIndex + 1 : cIndex + 1;
+          cIndex = relatedCanvasInfo ? relatedCanvasInfo.canvasIndex + 1 : cIndex + 1;
         } else if (canvasesInfo.length == 1) {
           // When only one Canvas is in the items list
           cIndex = 1;
@@ -758,9 +758,6 @@ export function getStructureRanges(manifest, canvasesInfo, isPlaylist = false, a
         }
       }).filter(id => id != undefined);
     }
-
-    // const rootNode = validRanges?.length > 0 ? validRanges[0] : null;
-    // const rootBehavior = rootNode ? rootNode.getBehavior() : '';
 
     if (validRanges?.length === 0) {
       const structures = getTableOfContents(canvasesInfo, isPlaylist);

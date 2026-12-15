@@ -1373,10 +1373,35 @@ describe('VideoJSPlayer component', () => {
       activeIndex: 0
     };
 
-    test('doesn\'t render the sequence menu without sequence Ranges', async () => {
-      await renderPlayer({ manifest: videoManifest, canvasIndex: 0 });
-      await triggerLoadedMetadata('videojs-video-element');
-      expect(screen.queryByTestId('videojs-sequence-menu')).not.toBeInTheDocument();
+    describe('without sequence Ranges', () => {
+      test('doesn\'t render the sequence menu', async () => {
+        await renderPlayer({ manifest: videoManifest, canvasIndex: 0 });
+        await triggerLoadedMetadata('videojs-video-element');
+        expect(screen.queryByTestId('videojs-sequence-menu')).not.toBeInTheDocument();
+      });
+
+      test('correctly changes previous/next Canvases', async () => {
+        await renderPlayer({ manifest: videoManifest, canvasIndex: 1 });
+        const player = await triggerLoadedMetadata('videojs-video-element');
+
+        expect(screen.getByTestId('videojs-next-button')
+          .querySelector('.vjs-control-text').textContent).toEqual('');
+        expect(screen.getByTestId('videojs-previous-button')
+          .querySelector('.vjs-control-text').textContent).toEqual('Previous Canvas');
+
+        act(() => { fireEvent.click(screen.getByTestId('videojs-previous-button')); });
+
+        await waitFor(() => {
+          expect(screen.getAllByTestId('videojs-video-element')[0].dataset.canvasindex)
+            .toEqual('0');
+        });
+        act(() => player.trigger('loadstart'));
+
+        expect(screen.getByTestId('videojs-next-button')
+          .querySelector('.vjs-control-text').textContent).toEqual('Next Canvas');
+        expect(screen.getByTestId('videojs-previous-button')
+          .querySelector('.vjs-control-text').textContent).toEqual('Replay');
+      });
     });
 
     test('renders the sequence menu with first sequence selected', async () => {
@@ -1492,12 +1517,15 @@ describe('VideoJSPlayer component', () => {
           expect(screen.getAllByTestId('videojs-video-element')[0].dataset.canvasindex)
             .toEqual('0');
         });
+
         act(() => { player.trigger('loadstart'); });
 
-        expect(screen.getByTestId('videojs-next-button')
-          .querySelector('.vjs-control-text').textContent).toEqual('');
-        expect(screen.getByTestId('videojs-previous-button')
-          .querySelector('.vjs-control-text').textContent).toEqual('Previous: Atto Secondo');
+        await waitFor(() => {
+          expect(screen.getByTestId('videojs-next-button')
+            .querySelector('.vjs-control-text').textContent).toEqual('');
+          expect(screen.getByTestId('videojs-previous-button')
+            .querySelector('.vjs-control-text').textContent).toEqual('Previous: Atto Secondo');
+        });
       });
     });
   });
