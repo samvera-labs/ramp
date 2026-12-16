@@ -58,6 +58,23 @@ export const SingleSection = {
   },
 };
 
+export const PlaylistItems = {
+  name: 'Structure for playlist items',
+  argTypes: {
+    ...propControls
+  },
+  render: ({ manifestUrl, ...args }) => (
+    <IIIFPlayer key={hashArgs({ manifestUrl, ...args })} manifestUrl={manifestUrl}>
+      <MediaPlayer />
+      <StructuredNavigation {...args} />
+    </IIIFPlayer>
+  ),
+  args: {
+    ...defaultState,
+    manifestUrl: `${config.url}/storybook-manifests/${config.env}/playlist-manifest.json`,
+  },
+};
+
 export const MultiSection = {
   name: 'Multiple Section Structures',
   argTypes: {
