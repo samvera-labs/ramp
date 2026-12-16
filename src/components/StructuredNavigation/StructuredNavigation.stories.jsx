@@ -152,6 +152,6 @@ export const Sequences = {
   ),
   args: {
     ...defaultState,
-    manifestUrl: `${config.url}/storybook-manifests/prod/sequence-manifest.json`,
+    manifestUrl: `${config.url}/storybook-manifests/${config.env}/sequence-manifest.json`,
   }
 };
