@@ -97,6 +97,7 @@ export default defineConfig({
   // Environment variables
   define: {
     'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV || 'development'),
+    __RAMP_V10__: true,
   },
   // CSS handling using the modern Dart Sass compiler API
   css: {

@@ -60,6 +60,8 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/jest": "^29.5.0",
     "@types/react": "^19.0.0",
+    "@videojs/hlsjs-video": "^10.8.0",
+    "@videojs/react": "^10.8.0",
     "@vitejs/plugin-react": "^5.0.2",
     "babel-jest": "^29.7.0",
     "babel-plugin-react-compiler": "^1.0.0",

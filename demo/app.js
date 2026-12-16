@@ -11,6 +11,7 @@ import SupplementalFiles from '@Components/SupplementalFiles/SupplementalFiles';
 import AutoAdvanceToggle from '@Components/AutoAdvanceToggle/AutoAdvanceToggle';
 import Annotations from '@Components/Annotations/Annotations';
 import InputComboBox from './InputComboBox';
+import { getVideoJSVersion } from '@Services/player/videojs-version';
 import './app.scss';
 
 const App = ({ manifestURL, DEMO_MANIFEST_OPTIONS }) => {
@@ -31,6 +32,12 @@ const App = ({ manifestURL, DEMO_MANIFEST_OPTIONS }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     setManifestUrl(userURL);
+    // Keep an existing 'iiif-content' param in URL
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('iiif-content') && userURL) {
+      url.searchParams.set('iiif-content', userURL);
+      window.location.assign(url.toString());
+    }
   };
 
   const handleUserInput = (newValue) => {
@@ -62,6 +69,8 @@ const App = ({ manifestURL, DEMO_MANIFEST_OPTIONS }) => {
               <input type='submit' value='Set Manifest' className='ramp-demo__manifest-submit' />
             </div>
           </form>
+          {/* Display VideoJS version only in local demo, use ?player=v10 in Netlify to use VideoJS 10 player */}
+          {process.env.NODE_ENV === 'development' && <VideoJSVersionToggle manifestUrl={manifestUrl} />}
         </div>
       </div>
       <main className='ramp--player_container'>
@@ -80,6 +89,40 @@ const App = ({ manifestURL, DEMO_MANIFEST_OPTIONS }) => {
         </IIIFPlayer>
       </main>
     </div>
+  );
+};
+
+/**
+ * Radio buttons to toggle between Video.js 8 and Video.js 10 (preview) players.
+ * @param {Object} props
+ * @param {String} props.manifestUrl Manifest URL to be set in the query params
+ */
+const VideoJSVersionToggle = ({ manifestUrl }) => {
+  const vjsVersion = getVideoJSVersion();
+  const videoJSVersions = [['v8', 'Video.js 8'], ['v10', 'Video.js 10 (preview)']];
+
+  const handleChange = (e) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('player', e.target.value);
+    /* Add Manifest URL to location URL using 'iiif-content' query param to preserve
+    the selected Manifest when switching between VideoJS versions */
+    if (typeof manifestUrl === 'string' && manifestUrl) {
+      url.searchParams.set('iiif-content', manifestUrl);
+    }
+    window.location.assign(url.toString());
+  };
+
+  return (
+    <fieldset className='ramp-demo__videojs-version'>
+      <legend>VideoJS Player</legend>
+      {videoJSVersions.map(([value, label]) => (
+        <label key={value}>
+          <input type='radio' name='videojs-version' value={value}
+            checked={vjsVersion === value} onChange={handleChange} />
+          {label}
+        </label>
+      ))}
+    </fieldset>
   );
 };
 
