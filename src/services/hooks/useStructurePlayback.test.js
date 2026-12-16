@@ -13,6 +13,7 @@ describe('useStructurePlayback', () => {
   const mockPlayer = () => {
     const listeners = {};
     return {
+      on: jest.fn((event, cb) => { listeners[event] = cb; }),
       one: jest.fn((event, cb) => { listeners[event] = cb; }),
       off: jest.fn((event, cb) => { if (listeners[event] === cb) delete listeners[event]; }),
       play: jest.fn(),
@@ -300,6 +301,24 @@ describe('useStructurePlayback', () => {
 
         expect(resultRef.current.showStaticStructNotice).toBeFalsy();
       });
+
+      test('is set to "false" when the user seeks before the initial play', () => {
+        const CustomComponent = withManifestAndPlayerProvider(renderHook({ toggleState: true, hasUI: false }), {
+          initialManifestState: { ...manifestState(lunchroomManners), canvasSegments },
+          initialPlayerState: { player },
+        });
+        render(<CustomComponent />);
+
+        expect(resultRef.current.showStaticStructNotice).toBeTruthy();
+
+        player.currentTime.mockReturnValue(75.2);
+        act(() => { player.trigger('seeked'); });
+
+        expect(resultRef.current.showStaticStructNotice).toBeFalsy();
+
+        act(() => { player.trigger('play'); });
+        expect(player.currentTime).not.toHaveBeenCalledWith(30);
+      });
     });
 
     test('is set to "false" with toggleState="false" and hasUI="false"', () => {
@@ -352,30 +371,48 @@ describe('useStructurePlayback', () => {
         expect(resultRef.current.showNotice).toBeFalsy();
       });
 
-      test('does not seek when there is a saved playback position', () => {
-        const CustomComponent = withManifestAndPlayerProvider(renderHook({ toggleState: true }), {
-          initialManifestState: { ...manifestState(lunchroomManners), canvasSegments, hasResume: true },
-          initialPlayerState: { player },
+      describe('does not perform the initial seek when', () => {
+        test('there is a saved playback position', () => {
+          const CustomComponent = withManifestAndPlayerProvider(renderHook({ toggleState: true }), {
+            initialManifestState: { ...manifestState(lunchroomManners), canvasSegments, hasResume: true },
+            initialPlayerState: { player },
+          });
+          render(<CustomComponent />);
+
+          act(() => { player.trigger('play'); });
+
+          expect(player.currentTime).not.toHaveBeenCalled();
         });
-        render(<CustomComponent />);
 
-        act(() => { player.trigger('play'); });
+        test('the current Canvas has no structure timespans', () => {
+          // canvasIndex=3 in manifestState refers to the forth Canvas in canvasSegments
+          const CustomComponent = withManifestAndPlayerProvider(renderHook({ toggleState: true }), {
+            initialManifestState: { ...manifestState(lunchroomManners, 3), canvasSegments, hasResume: true },
+            initialPlayerState: { player },
+          });
+          render(<CustomComponent />);
 
-        expect(player.currentTime).not.toHaveBeenCalled();
-      });
+          act(() => { player.trigger('play'); });
 
-      test('does not seek when the current Canvas has no structure timespans', () => {
-        // canvasIndex=3 in manifestState refers to the forth Canvas in canvasSegments
-        const CustomComponent = withManifestAndPlayerProvider(renderHook({ toggleState: true }), {
-          initialManifestState: { ...manifestState(lunchroomManners, 3), canvasSegments, hasResume: true },
-          initialPlayerState: { player },
+          expect(player.currentTime).not.toHaveBeenCalled();
+          expect(resultRef.current.showNotice).toBeFalsy();
         });
-        render(<CustomComponent />);
 
-        act(() => { player.trigger('play'); });
+        test('the user seeks before hitting play', () => {
+          const CustomComponent = withManifestAndPlayerProvider(renderHook({ toggleState: true }), {
+            initialManifestState: { ...manifestState(lunchroomManners), canvasSegments },
+            initialPlayerState: { player },
+          });
+          render(<CustomComponent />);
+          expect(resultRef.current.showNotice).toBeTruthy();
 
-        expect(player.currentTime).not.toHaveBeenCalled();
-        expect(resultRef.current.showNotice).toBeFalsy();
+          // Simulate user seeking to a non-zero time before playing
+          player.currentTime.mockReturnValue(75.2);
+          act(() => { player.trigger('play'); });
+
+          expect(player.currentTime).not.toHaveBeenCalledWith(30);
+          expect(resultRef.current.showNotice).toBeFalsy();
+        });
       });
     });
 
