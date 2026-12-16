@@ -145,3 +145,30 @@ export const StructurePlaybackCustomLabel = {
     label: 'Play structure only'
   }
 };
+
+export const Sequences = {
+  name: 'Structure with "sequence" Ranges',
+  argTypes: { ...propControls },
+  render: ({ manifestUrl, ...args }) => (
+    <IIIFPlayer key={hashArgs({ manifestUrl, ...args })} manifestUrl={manifestUrl}>
+      <p style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>
+        The structure re-renders when a playback order is selected from the playback order control
+        in the palyer's control-bar. The playback orders are derived from the structure Ranges with
+        <code>behavior="sequence"</code> at the top-level in Manifest <code>structures</code>.
+      </p>
+      <p style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>
+        Default Manifest <code>items</code> order is displayed with the label <code>"Manifest order"</code> in
+        the playback order menu in the player. Selecting this option, displays a Range in <code>structures</code> without
+        a <code>behavior</code> property (if exists), otherwise displays a table of contents style
+        structure Ramp derives from the Canvas information in Manifest.</p>
+      <MediaPlayer />
+      <div style={{ paddingTop: '0.5em' }}>
+        <StructuredNavigation />
+      </div>
+    </IIIFPlayer>
+  ),
+  args: {
+    ...defaultState,
+    manifestUrl: `${config.url}/storybook-manifests/${config.env}/sequence-manifest.json`,
+  }
+};
