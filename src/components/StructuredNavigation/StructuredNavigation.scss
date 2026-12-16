@@ -12,6 +12,10 @@
     border-radius: 0.25em 0.25em 0 0;
     border-bottom: none;
 
+    &.hidden {
+      display: none;
+    }
+
     .ramp--structured-nav__sections-text {
       font-weight: bold;
       font-size: vars.$fontSizeLarge;
@@ -368,5 +372,24 @@ ul.ramp--structured-nav__tree {
       margin-left: 0.5rem;
       text-wrap: nowrap;
     }
+  }
+}
+
+// Read-only display of the selected playback order from Ranges with 'sequence' behavior
+.ramp--structured-nav__order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.5em;
+  margin-bottom: 0.25em;
+  padding: 0.35em 0.5em;
+  background-color: vars.$primaryLightest;
+  border: 1px solid vars.$primaryLight;
+  border-radius: 0.25em;
+
+  .ramp--structured-nav__order-label {
+    font-weight: bold;
+    color: vars.$primaryGreenDark;
+    overflow-wrap: anywhere;
   }
 }
